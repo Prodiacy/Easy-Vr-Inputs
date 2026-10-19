@@ -1,0 +1,7 @@
+{
+  "name": "com.evi.easyvrinputs",
+  "version": "0.1.0",
+  "displayName": "Easy VR Inputs",
+  "description": "An easier way to detect VR Controller Inputs.",
+  "unity": "2021.3"
+}
