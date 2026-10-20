@@ -16,6 +16,31 @@ if(Right.Trigger())
 {
 
 }
+Grip Detections:
+if(Left.Grip())
+{
 
-The only input detections i currently have in the package is Triggers. 
-I will soon add Grip Detection, X Y A B Button detections, and joystick detections.
+}
+if(Right.Grip())
+{
+
+}
+X Y B A Button Detection:
+if(Left.XButton())
+{
+
+}
+if(Left.YButton())
+{
+
+}
+if(Right.AButton())
+{
+
+}
+if(Right.BButton())
+{
+
+}
+
+Current version 0.1.1
