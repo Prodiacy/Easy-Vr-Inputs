@@ -6,41 +6,27 @@ To use the package, go into your unity project, window > package manager > add f
 
 At the top of your script put "using EVI;"
 
-Left hand inputs:
-if(Left.Trigger())
-{
+Button Holding Inputs:
 
-}
-Right hand inputs:
-if(Right.Trigger())
-{
+Left.TriggerHold()
+Left.GripHold()
+Left.XButtonHold()
+Left.YButtonHold()
+Left.MenuButtonHold()
+Left.JoyStickHold()
+(Same for Right Controller just remove hold at the end)
 
-}
-Grip Detections:
-if(Left.Grip())
-{
+Button Pressing Inputs:
+Left.TriggerPress()
+Left.GripPress()
+Left.XButtonPress()
+Left.YButtonPress()
+Left.MenuButtonPress()
+Left.JoyStickPress()
+(Same for right controller)
 
-}
-if(Right.Grip())
-{
+Joystick Inputs:
+Left.Stick() (this returns a vector2, NOT a bool like the rest.)
+(Same for Right Controller)
 
-}
-X Y B A Button Detection:
-if(Left.XButton())
-{
-
-}
-if(Left.YButton())
-{
-
-}
-if(Right.AButton())
-{
-
-}
-if(Right.BButton())
-{
-
-}
-
-Current version 0.1.1
+Current version 0.1.2
