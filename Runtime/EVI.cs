@@ -1,119 +1,70 @@
 
 using UnityEngine;
 using UnityEngine.XR;
+using System.Collections.Generic;
 
 
 namespace EVI
 {
     public static class Left
     {
-        #region LeftVars
-        private static bool Ltriggerwasdown = false;
-        private static bool Lgripwasdown = false;
-        private static bool Lxwasdown = false;
-        private static bool Lywasdown = false;
-        private static bool LMenuWasDown = false;
-        private static bool LJoyStickWasDown = false;
+        private static Dictionary<string, bool> lastpress = new Dictionary<string, bool>();
+        private static Dictionary<string, bool> lastup = new Dictionary<string, bool>();
+
+        #region Hold Press Up Functions
+        private static bool Hold(InputFeatureUsage<bool> feature)
+        {
+            var device = InputDevices.GetDeviceAtXRNode(XRNode.LeftHand);
+            device.TryGetFeatureValue(feature, out bool value);
+            return value;
+
+        }
+        private static bool Press(InputFeatureUsage<bool> feature)
+        {
+            var device = InputDevices.GetDeviceAtXRNode(XRNode.LeftHand);
+
+            device.TryGetFeatureValue(feature, out bool value);
+            lastpress.TryGetValue(feature.name, out bool wasDown);
+            lastpress[feature.name] = value;
+            return value && !wasDown;
+
+        }
+        private static bool Up(InputFeatureUsage<bool> feature)
+        {
+            var device = InputDevices.GetDeviceAtXRNode(XRNode.LeftHand);
+
+            device.TryGetFeatureValue(feature, out bool value);
+            lastup.TryGetValue(feature.name, out bool wasreleased);
+            lastup[feature.name] = value;
+            return !value && wasreleased;
+
+        }
         #endregion
 
+        #region Buttons
+        public static bool TriggerHold() => Hold(CommonUsages.triggerButton);
+        public static bool TriggerPress() => Press(CommonUsages.triggerButton);
+        public static bool TriggerUp() => Up(CommonUsages.triggerButton);
 
+        public static bool GripHold() => Hold(CommonUsages.gripButton);
+        public static bool GripPress() => Press(CommonUsages.gripButton);
+        public static bool GripUp() => Up(CommonUsages.gripButton);
 
-        #region buttons
+        public static bool XHold() => Hold(CommonUsages.primaryButton);
+        public static bool XPress() => Press(CommonUsages.primaryButton);
+        public static bool XUp() => Up(CommonUsages.primaryButton);
 
-        public static bool TriggerHold()
-        {
-            var device = InputDevices.GetDeviceAtXRNode(XRNode.LeftHand);
-            device.TryGetFeatureValue(CommonUsages.triggerButton, out bool triggerValue);
-            return triggerValue;
-        }
-        public static bool TriggerPress()
-        {
-            var device = InputDevices.GetDeviceAtXRNode(XRNode.LeftHand);
-            device.TryGetFeatureValue(CommonUsages.triggerButton, out bool triggerValue);
+        public static bool YHold() => Hold(CommonUsages.secondaryButton);
+        public static bool YPress() => Press(CommonUsages.secondaryButton);
+        public static bool YUp() => Up(CommonUsages.secondaryButton);
 
-            bool pressed = triggerValue && !Ltriggerwasdown;
-            Ltriggerwasdown = triggerValue;
-            return pressed;
-        }
+        public static bool MenuHold() => Hold(CommonUsages.menuButton);
+        public static bool MenuPress() => Press(CommonUsages.menuButton);
+        public static bool MenuUp() => Up(CommonUsages.menuButton);
 
-        public static bool GripHold()
-        {
-            var device = InputDevices.GetDeviceAtXRNode(XRNode.LeftHand);
-            device.TryGetFeatureValue(CommonUsages.gripButton, out bool gripvalue);
-            return gripvalue;
-
-        }
-        public static bool GripPress()
-        {
-            var device = InputDevices.GetDeviceAtXRNode(XRNode.LeftHand);
-            device.TryGetFeatureValue(CommonUsages.gripButton, out bool gripvalue);
-
-            bool pressed = gripvalue && !Lgripwasdown;
-            Lgripwasdown = gripvalue;
-            return pressed;
-
-        }
-        public static bool XButtonHold()
-        {
-            var device = InputDevices.GetDeviceAtXRNode(XRNode.LeftHand);
-            device.TryGetFeatureValue(CommonUsages.primaryButton, out bool buttonvalue);
-            return buttonvalue;
-        }
-        public static bool XButtonPress()
-        {
-            var device = InputDevices.GetDeviceAtXRNode(XRNode.LeftHand);
-            device.TryGetFeatureValue(CommonUsages.primaryButton, out bool buttonvalue);
-
-            bool pressed = buttonvalue && !Lxwasdown;
-            Lxwasdown = buttonvalue;
-            return pressed;
-
-        }
-        public static bool YButtonHold()
-        {
-            var device = InputDevices.GetDeviceAtXRNode(XRNode.LeftHand);
-            device.TryGetFeatureValue(CommonUsages.secondaryButton, out bool buttonvalue);
-            return buttonvalue;
-        }
-        public static bool YButtonPress()
-        {
-            var device = InputDevices.GetDeviceAtXRNode(XRNode.LeftHand);
-            device.TryGetFeatureValue(CommonUsages.secondaryButton, out bool buttonvalue);
-
-            bool pressed = buttonvalue && !Lywasdown;
-            Lywasdown = buttonvalue;
-            return pressed;
-        }
-        public static bool MenuButtonHold()
-        {
-            var device = InputDevices.GetDeviceAtXRNode(XRNode.LeftHand);
-            device.TryGetFeatureValue(CommonUsages.menuButton, out bool buttonvalue);
-            return buttonvalue;
-        }
-        public static bool MenuButtonPress()
-        {
-            var device = InputDevices.GetDeviceAtXRNode(XRNode.LeftHand);
-            device.TryGetFeatureValue(CommonUsages.menuButton, out bool buttonvalue);
-
-            bool pressed = buttonvalue && !LMenuWasDown;
-            LMenuWasDown = buttonvalue;
-            return pressed;
-        }
-        public static bool JoystickPress()
-        {
-            var device = InputDevices.GetDeviceAtXRNode(XRNode.LeftHand);
-            device.TryGetFeatureValue(CommonUsages.primary2DAxisClick, out bool buttonvalue);
-
-            bool pressed = buttonvalue && !LJoyStickWasDown;
-            LJoyStickWasDown = buttonvalue;
-            return pressed;
-        }
-        public static bool JoystickHold()
-        {
-            var device = InputDevices.GetDeviceAtXRNode(XRNode.LeftHand);
-            device.TryGetFeatureValue(CommonUsages.primary2DAxisClick, out bool buttonvalue);
-            return buttonvalue;
-        }
+        public static bool JoyStickHold() => Hold(CommonUsages.primary2DAxisClick);
+        public static bool JoyStickPress() => Press(CommonUsages.primary2DAxisClick);
+        public static bool JoyStickUp() => Up(CommonUsages.primary2DAxisClick);
         #endregion
 
         #region Joystick
@@ -127,96 +78,62 @@ namespace EVI
 
 
     }
+
     public static class Right
     {
-        #region RightVars
-        private static bool Rtriggerwasdown = false;
-        private static bool Rgripwasdown = false;
-        private static bool Rawasdown = false;
-        private static bool Rbwasdown = false;
+        private static Dictionary<string, bool> lastdown = new Dictionary<string, bool>();
+        private static Dictionary<string, bool> lastup = new Dictionary<string, bool>();
 
-        private static bool RJoyStickWasDown = false;
+        #region Hold Press Up Functions
+        private static bool Hold(InputFeatureUsage<bool> feature)
+        {
+            var device = InputDevices.GetDeviceAtXRNode(XRNode.RightHand);
+            device.TryGetFeatureValue(feature, out bool value);
+            return value;
+
+        }
+        private static bool Press(InputFeatureUsage<bool> feature)
+        {
+            var device = InputDevices.GetDeviceAtXRNode(XRNode.RightHand);
+            
+            device.TryGetFeatureValue(feature, out bool value);
+            lastdown.TryGetValue(feature.name, out bool wasDown);
+            lastdown[feature.name] = value;
+            return value && !wasDown;
+
+        }
+        private static bool Up(InputFeatureUsage<bool> feature)
+        {
+            var device = InputDevices.GetDeviceAtXRNode(XRNode.RightHand);
+            
+            device.TryGetFeatureValue(feature, out bool value);
+            lastup.TryGetValue(feature.name, out bool wasreleased);
+            lastup[feature.name] = value;
+            return !value && wasreleased;
+
+        }
         #endregion
 
-        #region buttons
-        public static bool Trigger()
-        {
-            var device = InputDevices.GetDeviceAtXRNode(XRNode.RightHand);
-            device.TryGetFeatureValue(CommonUsages.triggerButton, out bool triggerValue);
-            return triggerValue;
-        }
-        public static bool TriggerPress()
-        {
-            var device = InputDevices.GetDeviceAtXRNode(XRNode.RightHand);
-            device.TryGetFeatureValue(CommonUsages.triggerButton, out bool triggerValue);
+        #region Buttons
+        public static bool TriggerHold() => Hold(CommonUsages.triggerButton);
+        public static bool TriggerPress() => Press(CommonUsages.triggerButton);
+        public static bool TriggerUp() => Up(CommonUsages.triggerButton);
 
-            bool pressed = triggerValue && !Rtriggerwasdown;
-            Rtriggerwasdown = triggerValue;
-            return pressed;
-        }
-        public static bool Grip()
-        {
-            var device = InputDevices.GetDeviceAtXRNode(XRNode.RightHand);
-            device.TryGetFeatureValue(CommonUsages.gripButton, out bool gripvalue);
-            return gripvalue;
+        public static bool GripHold() => Hold(CommonUsages.gripButton);
+        public static bool GripPress() => Press(CommonUsages.gripButton);
+        public static bool GripUp() => Up(CommonUsages.gripButton);
 
-        }
-        public static bool GripPress()
-        {
-            var device = InputDevices.GetDeviceAtXRNode(XRNode.RightHand);
-            device.TryGetFeatureValue(CommonUsages.gripButton, out bool gripvalue);
+        public static bool AHold() => Hold(CommonUsages.primaryButton);
+        public static bool APress() => Press(CommonUsages.primaryButton);
+        public static bool AUp() => Up(CommonUsages.primaryButton);
 
-            bool pressed = gripvalue && !Rgripwasdown;
-            Rgripwasdown = gripvalue;
-            return pressed;
+        public static bool BHold() => Hold(CommonUsages.secondaryButton);
+        public static bool BPress() => Press(CommonUsages.secondaryButton);
+        public static bool BUp() => Up(CommonUsages.secondaryButton);
 
-        }
-        public static bool AButton()
-        {
-            var device = InputDevices.GetDeviceAtXRNode(XRNode.RightHand);
-            device.TryGetFeatureValue(CommonUsages.primaryButton, out bool buttonvalue);
-            return buttonvalue;
-        }
-        public static bool AButtonPress()
-        {
-            var device = InputDevices.GetDeviceAtXRNode(XRNode.RightHand);
-            device.TryGetFeatureValue(CommonUsages.primaryButton, out bool buttonvalue);
-
-            bool pressed = buttonvalue && !Rawasdown;
-            Rawasdown = buttonvalue;
-            return pressed;
-
-        }
-        public static bool BButton()
-        {
-            var device = InputDevices.GetDeviceAtXRNode(XRNode.RightHand);
-            device.TryGetFeatureValue(CommonUsages.secondaryButton, out bool buttonvalue);
-            return buttonvalue;
-        }
-        public static bool BButtonPress()
-        {
-            var device = InputDevices.GetDeviceAtXRNode(XRNode.RightHand);
-            device.TryGetFeatureValue(CommonUsages.secondaryButton, out bool buttonvalue);
-
-            bool pressed = buttonvalue && !Rbwasdown;
-            Rbwasdown = buttonvalue;
-            return pressed;
-        }
-        public static bool JoystickClick()
-        {
-            var device = InputDevices.GetDeviceAtXRNode(XRNode.RightHand);
-            device.TryGetFeatureValue(CommonUsages.primary2DAxisClick, out bool buttonvalue);
-            return buttonvalue;
-        }
-        public static bool JoystickPress()
-        {
-            var device = InputDevices.GetDeviceAtXRNode(XRNode.RightHand);
-            device.TryGetFeatureValue(CommonUsages.primary2DAxisClick, out bool buttonvalue);
-
-            bool pressed = buttonvalue && !RJoyStickWasDown;
-            RJoyStickWasDown = buttonvalue;
-            return pressed;
-        }
+        public static bool JoyStickHold() => Hold(CommonUsages.primary2DAxisClick);
+        public static bool JoyStickPress() => Press(CommonUsages.primary2DAxisClick);
+        public static bool JoyStickUp() => Up(CommonUsages.primary2DAxisClick);
         #endregion
 
         #region Joystick
