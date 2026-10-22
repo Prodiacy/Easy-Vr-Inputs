@@ -10,23 +10,34 @@ Button Holding Inputs:
 
 Left.TriggerHold()
 Left.GripHold()
-Left.XButtonHold()
-Left.YButtonHold()
-Left.MenuButtonHold()
+Left.XHold()
+Left.YHold()
+Left.MenuHold()
 Left.JoyStickHold()
-(Same for Right Controller just remove hold at the end)
+(Same for Right Controller, but X and Y are AHold() and BHold(), and there is no Menu button)
 
 Button Pressing Inputs:
 Left.TriggerPress()
 Left.GripPress()
-Left.XButtonPress()
-Left.YButtonPress()
-Left.MenuButtonPress()
+Left.XPress()
+Left.YPress()
+Left.MenuPress()
 Left.JoyStickPress()
-(Same for right controller)
+(Same for Right Controller, but X and Y are APress() and BPress(), and there is no Menu button)
+
+Button Release Inputs:
+Left.TriggerUp()
+Left.GripUp()
+Left.XUp()
+Left.YUp()
+Left.MenuUp()
+Left.JoyStickUp()
+(Same for Right Controller, but X and Y are AUp() and BUp(), and there is no Menu button)
 
 Joystick Inputs:
 Left.Stick() (this returns a vector2, NOT a bool like the rest.)
 (Same for Right Controller)
 
-Current version 0.1.2
+Press and Up only return true for one frame, so call them in Update() (not FixedUpdate()), and only once per button per frame.
+
+Current version 0.1.3
