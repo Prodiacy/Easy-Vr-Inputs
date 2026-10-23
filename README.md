@@ -34,6 +34,11 @@ Left.MenuUp()
 Left.JoyStickUp()
 (Same for Right Controller, but X and Y are AUp() and BUp(), and there is no Menu button)
 
+Button Float Values:
+Left.TriggerValue()
+Left.GripValue()
+(Same for the Right COntroller)
+
 Joystick Inputs:
 Left.Stick() (this returns a vector2, NOT a bool like the rest.)
 (Same for Right Controller)
