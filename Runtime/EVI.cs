@@ -19,6 +19,13 @@ namespace EVI
             return value;
 
         }
+        private static float Value(InputFeatureUsage<float> feature)
+        {
+            var device = InputDevices.GetDeviceAtXRNode(XRNode.LeftHand);
+            device.TryGetFeatureValue(feature, out float value);
+            return value;
+
+        }
         private static bool Press(InputFeatureUsage<bool> feature)
         {
             var device = InputDevices.GetDeviceAtXRNode(XRNode.LeftHand);
@@ -43,10 +50,12 @@ namespace EVI
 
         #region Buttons
         public static bool TriggerHold() => Hold(CommonUsages.triggerButton);
+        public static float TriggerValue() => Value(CommonUsages.trigger);
         public static bool TriggerPress() => Press(CommonUsages.triggerButton);
         public static bool TriggerUp() => Up(CommonUsages.triggerButton);
 
         public static bool GripHold() => Hold(CommonUsages.gripButton);
+        public static float GripValue() => Value(CommonUsages.grip);
         public static bool GripPress() => Press(CommonUsages.gripButton);
         public static bool GripUp() => Up(CommonUsages.gripButton);
 
@@ -92,6 +101,13 @@ namespace EVI
             return value;
 
         }
+        private static float Value(InputFeatureUsage<float> feature)
+        {
+            var device = InputDevices.GetDeviceAtXRNode(XRNode.RightHand);
+            device.TryGetFeatureValue(feature, out float value);
+            return value;
+
+        }
         private static bool Press(InputFeatureUsage<bool> feature)
         {
             var device = InputDevices.GetDeviceAtXRNode(XRNode.RightHand);
@@ -116,10 +132,12 @@ namespace EVI
 
         #region Buttons
         public static bool TriggerHold() => Hold(CommonUsages.triggerButton);
+        public static float TriggerValue() => Value(CommonUsages.trigger);
         public static bool TriggerPress() => Press(CommonUsages.triggerButton);
         public static bool TriggerUp() => Up(CommonUsages.triggerButton);
 
         public static bool GripHold() => Hold(CommonUsages.gripButton);
+        public static float GripValue() => Value(CommonUsages.grip);
         public static bool GripPress() => Press(CommonUsages.gripButton);
         public static bool GripUp() => Up(CommonUsages.gripButton);
 
