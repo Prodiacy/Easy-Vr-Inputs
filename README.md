@@ -156,3 +156,4 @@ Right.Stick()
 The right controller uses `AHold()` and `BHold()` instead of `XHold()` and `YHold()`.
 The right controller does not have a `Menu` button input.
 `Stick()` returns a `Vector2`, while the other button inputs return `bool` values.
+I literally only tested this on 2021.3.16f unity editor. Im unsure whether it'll work on other editor versions. Give it a try though
