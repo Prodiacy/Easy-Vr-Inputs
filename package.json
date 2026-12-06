@@ -4,4 +4,5 @@
   "displayName": "Easy VR Inputs",
   "description": "An easier way to detect VR Controller Inputs.",
   "unity": "2021.3"
+  "license": "PolyForm-Noncommercial-1.0.0"
 }
