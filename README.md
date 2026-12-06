@@ -18,24 +18,55 @@ PlayStation VR2 (PC Adapter) = 🟡 (Not tested)
 HTC Vive / Vive Pro = 🔴 (Missing thumbsticks & face buttons)
 
 ### Installation
+
 Open your unity project you want to install the package to.
-Click window
-<img width="213" height="63" alt="image" src="https://github.com/user-attachments/assets/863e6dcf-3f94-4d99-800d-e167bc2f7fd3" />
-Click Package Manager <img width="370" height="150" alt="image" src="https://github.com/user-attachments/assets/f7beb6a4-8e88-4826-8f3b-6e6d7c01965d" />
 
-In the top left corner, click the plus <img width="176" height="150" alt="image" src="https://github.com/user-attachments/assets/24619c2f-9b8d-4c7c-bab1-c7479fd8de6e" />
+<table>
+<tr>
+<td>Click window</td>
+<td><img width="213" height="63" alt="image" src="https://github.com/user-attachments/assets/863e6dcf-3f94-4d99-800d-e167bc2f7fd3" /></td>
+</tr>
+</table>
 
-Click add from git URL <img width="198" height="150" alt="image" src="https://github.com/user-attachments/assets/4884152c-a0a7-4153-b71f-bd69122f1dec" />
+<table>
+<tr>
+<td>Click Package Manager</td>
+<td><img width="370" height="150" alt="image" src="https://github.com/user-attachments/assets/f7beb6a4-8e88-4826-8f3b-6e6d7c01965d" /></td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td>In the top left corner, click the plus</td>
+<td><img width="176" height="150" alt="image" src="https://github.com/user-attachments/assets/24619c2f-9b8d-4c7c-bab1-c7479fd8de6e" /></td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td>Click add from git URL</td>
+<td><img width="198" height="150" alt="image" src="https://github.com/user-attachments/assets/4884152c-a0a7-4153-b71f-bd69122f1dec" /></td>
+</tr>
+</table>
+
 Enter this inside the dropdown box 
 ```
 https://github.com/Prodiacy/Easy-Vr-Inputs.git
 ```
+
 Once all of those steps are completed in order open up your script or make a script that will be the one detecting inputs.
+
 At the very top of your chosen script paste 
 ```
 using EVI;
 ```
-<img width="281" height="97" alt="image" src="https://github.com/user-attachments/assets/7d3d07b2-dca1-4efc-a615-3295ed3da7dd" />
+
+<table>
+<tr>
+<td></td>
+<td><img width="281" height="97" alt="image" src="https://github.com/user-attachments/assets/7d3d07b2-dca1-4efc-a615-3295ed3da7dd" /></td>
+</tr>
+</table>
 
 ### Features
 
@@ -125,8 +156,3 @@ Right.Stick()
 The right controller uses `AHold()` and `BHold()` instead of `XHold()` and `YHold()`.
 The right controller does not have a `Menu` button input.
 `Stick()` returns a `Vector2`, while the other button inputs return `bool` values.
-
-
-
-
-
