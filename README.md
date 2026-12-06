@@ -1,3 +1,5 @@
+Required Notice: Copyright 2026 Prodiacy (https://github.com/Prodiacy)
+
 # Easy VR Inputs
 Easy VR Inputs, EVI, exists to make detecting vr inputs on quest and hopefully other headsets easier.
 
