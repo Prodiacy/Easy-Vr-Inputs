@@ -122,8 +122,6 @@ Right.BUp()
 Right.JoyStickUp()
 ```
 
-**Important:** `Hold()` and `Up()` inputs return `true` for only one frame when their respective input condition is met. Call them inside `Update()`, NOT `FixedUpdate()`. Also, call each input only once per button per frame.
-
 #### Button Float Values
 
 These return a float value representing how much the trigger or grip is being pressed.
